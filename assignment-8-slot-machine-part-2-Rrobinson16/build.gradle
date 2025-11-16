@@ -1,0 +1,40 @@
+apply plugin: 'java'
+apply plugin: 'checkstyle'
+
+sourceSets {
+	main {
+	  java {
+		srcDirs = ['AssignmentProject/src']
+	  }
+	}
+	test {
+	  java {
+	     srcDirs = ['AssignmentProject/test']
+	  }
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+test {
+  useJUnitPlatform()
+
+  // load test suite from the jar
+  File testJar = file("AssignmentProject/Assign8Autograder.jar")
+  testClassesDirs += zipTree(testJar)
+
+  include("**/*Suite.class")
+  
+  timeout = Duration.ofMinutes(10)
+  
+  workingDir = "AssignmentProject"
+}
+
+dependencies {
+    testImplementation('junit:junit:4.12')
+    testImplementation('org.junit.jupiter:junit-jupiter:5.10.2')
+	implementation files('AssignmentProject/Assign8Autograder.jar')
+	testImplementation files('AssignmentProject/assignDeps.jar')
+}
